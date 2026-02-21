@@ -1,6 +1,7 @@
 /* =========================================
    VARIÁVEIS (Design System)
    ========================================= */
+
 :root {
   /* Cores - Background */
   --bg-primary: #020202;
@@ -33,6 +34,7 @@
 /* =========================================
    RESET E BASE
    ========================================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -61,6 +63,7 @@ body {
 /* =========================================
    LAYOUT PRINCIPAL
    ========================================= */
+
 .container {
   display: flex;
   max-width: 1200px;
@@ -86,6 +89,7 @@ body {
 /* =========================================
    TIPOGRAFIA
    ========================================= */
+
 h1 {
   font-family: var(--font-sora);
   font-size: 72px;
@@ -120,8 +124,9 @@ p {
 /* =========================================
    COMPONENTES - LADO ESQUERDO
    ========================================= */
+
 .logo {
-  height: 40px; /* Ajuste conforme o tamanho real do seu logo */
+  height: 40px;
 }
 
 .faq-container {
@@ -158,6 +163,7 @@ p {
 /* =========================================
    COMPONENTES - FORMULÁRIO (DIREITA)
    ========================================= */
+
 .app-header {
   margin-bottom: 40px;
 }
@@ -201,14 +207,12 @@ p {
   background-color: #312e3d;
 }
 
-/* Remove as setas padrão do input number */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-/* Toggle Switch */
 .toggle-container {
   display: flex;
   align-items: center;
@@ -266,7 +270,6 @@ input:checked + .slider:before {
   font-weight: 500;
 }
 
-/* Botão Gradiente */
 .btn-primary {
   width: 100%;
   padding: 20px;
@@ -281,7 +284,6 @@ input:checked + .slider:before {
   align-items: center;
   gap: 8px;
 
-  /* Efeito de borda com gradiente usando background-clip */
   border: 2px solid transparent;
   background:
     linear-gradient(var(--bg-tertiary), var(--bg-tertiary)) padding-box,
@@ -299,6 +301,7 @@ input:checked + .slider:before {
 /* =========================================
    COMPONENTES - TELA DE RESULTADO
    ========================================= */
+
 #result-view {
   display: flex;
   flex-direction: column;
@@ -320,17 +323,15 @@ input:checked + .slider:before {
   color: var(--content-secondary);
 }
 
-/* Container que recebe os números sorteados do JS */
 .numbers-display {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 20px;
   margin-bottom: 48px;
-  min-height: 100px; /* Evita pulo de layout */
+  min-height: 100px;
 }
 
-/* Estilo do bloco individual do número (para você criar via JS) */
 .number-block {
   display: flex;
   justify-content: center;
@@ -339,15 +340,45 @@ input:checked + .slider:before {
   height: 80px;
   background-color: var(--brand-color);
   border-radius: 20px;
-  color: var(--bg-primary); /* Texto escuro */
+  color: var(--bg-primary);
   font-family: var(--font-sora);
   font-size: 40px;
   font-weight: 800;
 }
 
+.number-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+  background-color: var(--brand-color);
+  border-radius: 0;
+  color: transparent;
+  font-family: var(--font-sora);
+  font-size: 40px;
+  font-weight: 800;
+
+  animation: revealNumber 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes revealNumber {
+  0% {
+    border-radius: 15%;
+    transform: rotate(0deg) scale(0.8);
+    color: transparent;
+  }
+  100% {
+    border-radius: 50%;
+    transform: rotate(360deg) scale(1);
+    color: var(--bg-primary);
+  }
+}
+
 /* =========================================
    RESPONSIVO (MOBILE)
    ========================================= */
+
 @media (max-width: 900px) {
   .container {
     flex-direction: column;
